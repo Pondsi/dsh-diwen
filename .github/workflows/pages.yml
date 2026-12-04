@@ -1,0 +1,66 @@
+# dsh-diwen（dsh 插件专用仓）的 Pages：发布 docs/ 插件文档。
+# 由 scripts/sync-dsh-repo.mjs 从主仓生成，请勿手改。
+# 与主仓的 pages.yml 同一套防坑逻辑（artifact 可见性轮询、部署后 200 校验）。
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Wait for the pages artifact to be visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for i in $(seq 1 20); do
+            count=$(gh api "/repos/$REPO/actions/runs/$RUN_ID/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || echo 0)
+            echo "attempt $i: github-pages artifacts visible = $count"
+            if [ "$count" -ge 1 ]; then exit 0; fi
+            sleep 3
+          done
+          echo "::error::github-pages artifact never became visible; not deploying"
+          exit 1
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify the published site responds
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$PAGE_URL" || echo 000)
+            echo "attempt $i: $PAGE_URL -> $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::published site did not return 200"
+          exit 1
