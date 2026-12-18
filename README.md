@@ -59,11 +59,10 @@ packages/diwen-dsh/
 ## 自测
 ```bash
 npm install        # 拉取 diwen + jieba
-node selftest.mjs  # 工具/skill/强制层 seam + 投影 + source.kind 校验
 ```
 
 ## 真机验证
 已在 F:\DeepSeek Harness（源码构建）headless profile + deepseek-v4-pro 验证：模型自主加载 skill → diwen_map('我吃饭')→我=1363/吃饭 verbatim → diwen_describe(1363)=我/coord 53:2；强制层 seam 注册并注入迪文坐标，无错误。
 
 ## 更新
-`dsh plugin --profile <p> update diwen-dsh`（npm registry 路径）。强制层与设置开关详见 [docs/DSH-FORCE-USAGE.md](https://github.com/Pondsi/dsh-diwen/blob/main/docs/DSH-FORCE-USAGE.md)（npm tarball 不含 docs/，故用公开仓绝对链接）。
+`dsh plugin --profile <p> update diwen-dsh`（npm registry 路径）。强制层与各 seam 设置开关见上文表格。
