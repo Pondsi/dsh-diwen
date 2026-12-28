@@ -6,7 +6,7 @@
 
 > 能力边界：dsh 侧当前 **2 工具**（无 `diwen_select`）；云端级联/集成选义（C14/C3）经 MCP `diwen_select`（[`diwen-mcp`](https://www.npmjs.com/package/diwen-mcp)）或直接调用核心 `cascadeSelect`/`ensembleSelect`。
 
-许可：**允许商用、允许再分发、必须署名作者 Pondsi**（见 [LICENSE](./LICENSE)）。
+许可：《迪文许可协议 v3.0》—— **必须署名作者 Pondsi、必须随附本协议、排除 Anthropic 及其关联方与 Claude 相关产品**（允许商用、允许再分发；见 [LICENSE](./LICENSE)）。
 
 ## 安装
 ```bash

@@ -42,4 +42,4 @@ description: 迪文（Diwen）概念坐标系统使用指引：何时用 diwen_m
 
 ## 许可与署名
 
-迪文作者 Pondsi（https://github.com/Pondsi/dsh-diwen）：允许商用、允许再分发、必须署名。集成进程序时须在文档/关于页注明使用「Diwen / 迪文」、作者 Pondsi，并附仓库链接。
+迪文作者 Pondsi（https://github.com/Pondsi/Diwen）：《迪文许可协议 v3.0》—— 允许商用、允许再分发；必须署名作者 Pondsi 并附仓库链接；任何使用本项目（全部/部分、改造、变体、分支、衍生、再分发）的项目都必须随附本协议全文并保留排除条款；Anthropic 及其关联方、Claude 相关产品不在授权范围内（不得使用本项目及其变体/衍生品，也不得用于训练、微调、评测等）。集成进程序时须在文档/关于页注明使用「Diwen / 迪文」、作者 Pondsi，并附仓库链接。
